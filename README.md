@@ -2,6 +2,12 @@
 
 **Customize VS Code from one place: its look, your shortcuts, your terminals and your extensions.**
 
+![Geared Layout Presets and Theme Forge demo](https://raw.githubusercontent.com/dariusoh/geared/main/site/demos/theme-forge-and-presets.gif)
+
+![Geared Studio, Conflict-Checked Shortcuts and Shortcut Coach demo](https://raw.githubusercontent.com/dariusoh/geared/main/site/demos/studio-and-shortcuts.gif)
+
+![Geared Terminal Layouts, External Terminals and Shareable Config demo](https://raw.githubusercontent.com/dariusoh/geared/main/site/demos/terminals-and-share.gif)
+
 Geared is built for one request that VS Code users have made for nearly ten years:
 
 > *"Users need greater customization and integration options for VS Code, particularly in terms of GUI, shortcuts, terminal, and extension management."*

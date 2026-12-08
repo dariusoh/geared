@@ -2,7 +2,7 @@
   "name": "geared",
   "displayName": "Geared: GUI, Shortcuts, Terminal & Extensions",
   "description": "Customize VS Code your way from one place: layout presets, accent colors, macros, shortcuts, terminal layouts, external terminals, extension audits and a shareable .vscode/geared.json config file.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "dariusoh",
   "license": "SEE LICENSE IN LICENSE.md",
   "icon": "media/icon.png",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-08
+
+- **Marketplace visuals:** Added animated feature demos (Layout Presets & Theme Forge, Studio & Shortcuts, and Terminal Layouts & Shareable Config) to the README and Marketplace listing.
+
 ## 1.0.1 — 2026-12-08
 
 - **Workspace sharing:** Creating `.vscode/geared.json` now offers a one-click option to recommend Geared in `.vscode/extensions.json` so teammates are prompted to install it automatically.
