@@ -17,7 +17,7 @@ import {
   TerminalSpec,
 } from '../core/config';
 import { applySettings, setAccent } from './look';
-import { checkWorkspaceExtensions } from './extensions';
+import { checkWorkspaceExtensions, editExtensionsJson } from './extensions';
 import { syncWorkspaceShortcuts } from './shortcuts';
 import { openStartupLayout } from './terminals';
 import { cfg, command, Ctx, report, setUser, userValue, workspaceId } from './shared';
@@ -199,7 +199,21 @@ async function createWorkspaceConfig(ctx: Ctx): Promise<void> {
     ctx.log.appendLine(`created ${uri.fsPath}`);
   }
   await vscode.window.showTextDocument(uri);
-  void vscode.window.showInformationMessage('Geared: edit the file, save it, then run "Geared: Apply Workspace Config". Commit it to share it with your team.');
+  const selfId = ctx.context.extension.id;
+  void vscode.window
+    .showInformationMessage(
+      'Geared: edit the file, save it, then run "Geared: Apply Workspace Config". Commit it to share it with your team.',
+      'Recommend Geared in .vscode/extensions.json',
+    )
+    .then(async (pick) => {
+      if (pick) {
+        try {
+          await editExtensionsJson(selfId, 'recommendations');
+        } catch (e) {
+          report(ctx, 'recommend extension', e);
+        }
+      }
+    });
 }
 
 // ---------- export / import ----------

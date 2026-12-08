@@ -90,7 +90,7 @@ async function installIds(ids: string[]): Promise<void> {
   if (bad.length) void vscode.window.showWarningMessage(`Geared: could not install ${bad.join(', ')}`);
 }
 
-async function editExtensionsJson(id: string, field: 'recommendations' | 'unwantedRecommendations'): Promise<void> {
+export async function editExtensionsJson(id: string, field: 'recommendations' | 'unwantedRecommendations'): Promise<void> {
   const folder = vscode.workspace.workspaceFolders?.[0];
   if (!folder) throw new Error('Open a folder first');
   const uri = vscode.Uri.joinPath(folder.uri, '.vscode', 'extensions.json');

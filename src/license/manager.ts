@@ -245,8 +245,8 @@ export class LicenseManager implements vscode.Disposable {
   async subscribe(): Promise<void> {
     const pick = await vscode.window.showQuickPick(
       [
+        { label: '$(star-full) $12 a year', description: 'Most popular', detail: 'One payment of $12 covers 12 months. No recurring subscription.', url: YEARLY_URL },
         { label: '$(calendar) $1 a month', detail: 'Monthly sponsorship. Cancel any time on GitHub.', url: MONTHLY_URL },
-        { label: '$(star-full) $12 a year', detail: 'One payment of $12 covers 12 months.', url: YEARLY_URL },
       ],
       { title: 'Get Geared Pro', placeHolder: 'Pay through GitHub Sponsors, then run "Geared: Activate Pro"' },
     );
