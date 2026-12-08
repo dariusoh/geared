@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-08
+
+- **Workspace sharing:** Creating `.vscode/geared.json` now offers a one-click option to recommend Geared in `.vscode/extensions.json` so teammates are prompted to install it automatically.
+- **Upgrade picker:** Highlights the **$12/year** one-time plan first alongside the **$1/month** plan.
+- **Publishing:** Added GitHub Sponsors `FUNDING.yml` and automated releases to Visual Studio Marketplace and Open VSX.
+
 ## 1.0.0 — 2026-12-08
 
 First release.
