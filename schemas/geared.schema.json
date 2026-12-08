@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dariusoh.github.io/geared/geared.schema.json",
+  "title": "Geared workspace setup",
+  "description": "A folder's look, shortcuts, terminals and extension rules. Geared reads .vscode/geared.json in trusted folders and asks before applying a changed file.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "gui": {
+      "description": "How VS Code looks in this folder.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "description": "A built-in layout (Focus, Presenter, Minimal, Full IDE, Compact, Writer) or a name from gui.layouts.",
+          "type": "string",
+          "examples": ["Focus", "Presenter", "Minimal", "Full IDE", "Compact", "Writer"]
+        },
+        "accent": {
+          "description": "Accent color for the status bar, title bar, active tab and buttons.",
+          "type": "string",
+          "pattern": "^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "settings": {
+          "description": "Look settings written to this folder's settings. Settings that name programs, paths, shells, environments, proxies or updates are refused, and so are settings that turn off the trash, delete confirmations, warnings or Unicode highlighting.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^(editor|workbench|window|breadcrumbs|explorer|outline|problems|scm|zenMode|diffEditor|terminal\\.integrated|debug\\.console|debug\\.toolBarLocation|markdown\\.preview|chat\\.editor)"
+          }
+        },
+        "layouts": {
+          "description": "Named layouts: each is a set of look settings.",
+          "type": "object",
+          "additionalProperties": { "type": "object" }
+        },
+        "statusButtons": {
+          "description": "Buttons added to the status bar.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/statusButton" }
+        }
+      }
+    },
+    "shortcuts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "macros": {
+          "description": "Named macros: a list of steps run in order.",
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/macroStep" } }
+        },
+        "keys": {
+          "description": "Shortcuts that work only while this folder is open.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/shortcut" }
+        }
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layouts": {
+          "description": "Named sets of terminals opened together.",
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/terminal" } }
+        },
+        "snippets": {
+          "description": "Commands you send to a terminal from a list.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "command"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string" },
+              "command": { "type": "string", "description": "Text sent to the terminal. ${file}, ${workspaceFolder}, ${input:Question} and similar are filled in." },
+              "terminal": { "type": "string", "description": "Name of the terminal to send to; created if missing." }
+            }
+          }
+        },
+        "openOnStartup": { "type": "string", "description": "Terminal layout opened when the folder opens." }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": { "description": "Extensions this folder needs.", "type": "array", "items": { "$ref": "#/definitions/extensionId" } },
+        "unwanted": { "description": "Extensions to turn off in this folder.", "type": "array", "items": { "$ref": "#/definitions/extensionId" } },
+        "sets": {
+          "description": "Named groups of extensions to install together.",
+          "type": "object",
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/definitions/extensionId" } }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "extensionId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]*\\.[a-zA-Z0-9][a-zA-Z0-9-_]*$",
+      "description": "publisher.name, as shown on the extension's page."
+    },
+    "macroStep": {
+      "oneOf": [
+        { "type": "string", "description": "A command ID." },
+        {
+          "type": "object",
+          "required": ["command"],
+          "additionalProperties": false,
+          "properties": { "command": { "type": "string" }, "args": {} }
+        },
+        {
+          "type": "object",
+          "required": ["terminal"],
+          "additionalProperties": false,
+          "properties": { "terminal": { "type": "string", "description": "Text to run in a terminal." }, "name": { "type": "string", "description": "Terminal name." } }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": { "type": { "type": "string", "description": "Text typed into the editor." } }
+        },
+        {
+          "type": "object",
+          "required": ["wait"],
+          "additionalProperties": false,
+          "properties": { "wait": { "type": "number", "minimum": 0, "maximum": 60000, "description": "Milliseconds, up to 60000." } }
+        },
+        {
+          "type": "object",
+          "required": ["macro"],
+          "additionalProperties": false,
+          "properties": { "macro": { "type": "string", "description": "Run another macro." } }
+        }
+      ]
+    },
+    "shortcut": {
+      "type": "object",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "description": "e.g. ctrl+alt+g f or ctrl+k ctrl+t" },
+        "mac": { "type": "string" },
+        "linux": { "type": "string" },
+        "win": { "type": "string" },
+        "command": { "type": "string" },
+        "macro": { "type": "string" },
+        "args": {},
+        "when": { "type": "string" }
+      },
+      "oneOf": [{ "required": ["command"] }, { "required": ["macro"] }]
+    },
+    "terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "cwd": { "type": "string" },
+        "command": { "type": "string", "description": "Run when the terminal opens." },
+        "shellPath": { "type": "string", "description": "Your own settings only: ignored in a shared .vscode/geared.json." },
+        "shellArgs": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }], "description": "Your own settings only: ignored in a shared .vscode/geared.json." },
+        "env": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Your own settings only: ignored in a shared .vscode/geared.json." },
+        "color": { "type": "string", "examples": ["terminal.ansiBlue", "terminal.ansiGreen", "terminal.ansiRed", "terminal.ansiYellow", "terminal.ansiMagenta", "terminal.ansiCyan"] },
+        "icon": { "type": "string", "description": "A codicon name, e.g. terminal, git-branch, server, beaker." },
+        "split": { "type": "boolean", "description": "Split beside the previous terminal." },
+        "location": { "enum": ["panel", "editor"] }
+      }
+    },
+    "statusButton": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "description": "Label; $(icon) names work." },
+        "tooltip": { "type": "string" },
+        "command": { "type": "string" },
+        "args": {},
+        "macro": { "type": "string" },
+        "terminal": { "type": "string", "description": "Text run in a terminal." },
+        "color": { "type": "string" },
+        "alignment": { "enum": ["left", "right"] },
+        "priority": { "type": "number" }
+      }
+    }
+  }
+}

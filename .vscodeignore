@@ -1,0 +1,9 @@
+# Only dist/, media/, schemas/ and the docs ship in the .vsix.
+**
+!dist/extension.js
+!media/**
+!schemas/**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE.md

@@ -1,0 +1,696 @@
+{
+  "name": "geared",
+  "displayName": "Geared: GUI, Shortcuts, Terminal & Extensions",
+  "description": "Customize VS Code your way from one place: layout presets, accent colors, macros, shortcuts, terminal layouts, external terminals, extension audits and a shareable .vscode/geared.json config file.",
+  "version": "1.0.0",
+  "publisher": "dariusoh",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#161b26",
+    "theme": "dark"
+  },
+  "pricing": "Trial",
+  "sponsor": {
+    "url": "https://github.com/sponsors/dariusoh"
+  },
+  "homepage": "https://dariusoh.github.io/geared/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dariusoh/geared.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dariusoh/geared/issues"
+  },
+  "qna": "https://github.com/dariusoh/geared/discussions",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Keymaps",
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "customization",
+    "customize",
+    "shortcuts",
+    "keybindings",
+    "macros",
+    "terminal",
+    "external terminal",
+    "extensions",
+    "extension manager",
+    "layout",
+    "gui",
+    "accent color",
+    "theme",
+    "focus follows mouse",
+    "workspace config",
+    "status bar",
+    "productivity"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In an untrusted workspace Geared does not read .vscode/geared.json, and ignores workspace values for macros, terminal layouts, snippets and status buttons, so a downloaded project cannot run commands through Geared.",
+      "restrictedConfigurations": [
+        "geared.macros",
+        "geared.terminal.layouts",
+        "geared.terminal.snippets",
+        "geared.terminal.openOnStartup",
+        "geared.statusButtons"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Terminal layouts and external terminals need a folder on disk."
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "geared.openStudio",
+        "title": "Open Studio",
+        "category": "Geared",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "geared.applyLayout",
+        "title": "Apply Layout Preset…",
+        "category": "Geared",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "geared.saveLayout",
+        "title": "Save Current Look as a Preset…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.undoChange",
+        "title": "Undo Last Look Change",
+        "category": "Geared",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "geared.setAccent",
+        "title": "Set Accent Color…",
+        "category": "Geared",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "geared.clearAccent",
+        "title": "Remove Accent Color",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.forgeTheme",
+        "title": "Theme Forge: Color the Whole Window from 3 Picks…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.clearForgedTheme",
+        "title": "Theme Forge: Remove Forged Colors",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.runMacro",
+        "title": "Run Macro…",
+        "category": "Geared",
+        "icon": "$(play)"
+      },
+      {
+        "command": "geared.newMacro",
+        "title": "New Macro…",
+        "category": "Geared",
+        "icon": "$(add)"
+      },
+      {
+        "command": "geared.addShortcut",
+        "title": "Add Shortcut…",
+        "category": "Geared",
+        "icon": "$(keyboard)"
+      },
+      {
+        "command": "geared.removeShortcuts",
+        "title": "Remove Shortcuts Added by Geared…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.installKeymap",
+        "title": "Install a Keymap (Vim, Sublime, Emacs, JetBrains…)",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.coachTips",
+        "title": "Shortcut Coach: Show My Suggestions",
+        "category": "Geared",
+        "icon": "$(mortar-board)"
+      },
+      {
+        "command": "geared.toggleCoach",
+        "title": "Shortcut Coach: Turn On or Off",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.openTerminalLayout",
+        "title": "Open Terminal Layout…",
+        "category": "Geared",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "geared.saveTerminalLayout",
+        "title": "Save Open Terminals as a Layout…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.sendSnippet",
+        "title": "Send Terminal Snippet…",
+        "category": "Geared",
+        "icon": "$(send)"
+      },
+      {
+        "command": "geared.addSnippet",
+        "title": "Add Terminal Snippet…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.openExternalTerminal",
+        "title": "Open in External Terminal",
+        "category": "Geared",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "geared.chooseExternalTerminal",
+        "title": "Choose External Terminal…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.addStatusButton",
+        "title": "Add Status Bar Button…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.saveExtensionSet",
+        "title": "Save Installed Extensions as a Set…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.installExtensionSet",
+        "title": "Install an Extension Set…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.checkWorkspaceExtensions",
+        "title": "Check This Workspace's Extension Rules",
+        "category": "Geared",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "geared.extensionDetails",
+        "title": "Show Extension Details",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.recommendExtension",
+        "title": "Recommend for This Workspace",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.markUnwanted",
+        "title": "Mark Unwanted in This Workspace",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.uninstallExtension",
+        "title": "Uninstall Extension",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.copyExtensionId",
+        "title": "Copy Extension ID",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.createWorkspaceConfig",
+        "title": "Create .vscode/geared.json",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.applyWorkspaceConfig",
+        "title": "Apply .vscode/geared.json",
+        "category": "Geared",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "geared.exportSetup",
+        "title": "Export My Setup…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.importSetup",
+        "title": "Import a Setup…",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.toggleFocusFollowsMouse",
+        "title": "Focus Follows Mouse: Turn On or Off",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.activatePro",
+        "title": "Activate Pro (GitHub Sponsors)",
+        "category": "Geared",
+        "icon": "$(verified)"
+      },
+      {
+        "command": "geared.subscribe",
+        "title": "Get Pro: $1 a Month or $12 a Year",
+        "category": "Geared",
+        "icon": "$(heart)"
+      },
+      {
+        "command": "geared.showPlan",
+        "title": "Show Plan and Trial Status",
+        "category": "Geared"
+      },
+      {
+        "command": "geared.refreshViews",
+        "title": "Refresh",
+        "category": "Geared",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "geared",
+          "title": "Geared",
+          "icon": "media/gear.svg"
+        }
+      ]
+    },
+    "views": {
+      "geared": [
+        {
+          "id": "geared.actions",
+          "name": "Quick Actions"
+        },
+        {
+          "id": "geared.shortcuts",
+          "name": "Macros & Shortcuts"
+        },
+        {
+          "id": "geared.terminals",
+          "name": "Terminals"
+        },
+        {
+          "id": "geared.extensions",
+          "name": "Extensions"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "geared.terminals",
+        "contents": "No terminal layouts yet.\n[Save Open Terminals as a Layout](command:geared.saveTerminalLayout)\n[Add a Terminal Snippet](command:geared.addSnippet)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "geared.openStudio",
+          "when": "view == geared.actions",
+          "group": "navigation"
+        },
+        {
+          "command": "geared.newMacro",
+          "when": "view == geared.shortcuts",
+          "group": "navigation@1"
+        },
+        {
+          "command": "geared.addShortcut",
+          "when": "view == geared.shortcuts",
+          "group": "navigation@2"
+        },
+        {
+          "command": "geared.openTerminalLayout",
+          "when": "view == geared.terminals",
+          "group": "navigation@1"
+        },
+        {
+          "command": "geared.sendSnippet",
+          "when": "view == geared.terminals",
+          "group": "navigation@2"
+        },
+        {
+          "command": "geared.checkWorkspaceExtensions",
+          "when": "view == geared.extensions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "geared.refreshViews",
+          "when": "view =~ /^geared\\./",
+          "group": "navigation@9"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "geared.extensionDetails",
+          "when": "view == geared.extensions && viewItem == gearedExtension",
+          "group": "1_view@1"
+        },
+        {
+          "command": "geared.copyExtensionId",
+          "when": "view == geared.extensions && viewItem == gearedExtension",
+          "group": "1_view@2"
+        },
+        {
+          "command": "geared.recommendExtension",
+          "when": "view == geared.extensions && viewItem == gearedExtension && workspaceFolderCount > 0",
+          "group": "2_workspace@1"
+        },
+        {
+          "command": "geared.markUnwanted",
+          "when": "view == geared.extensions && viewItem == gearedExtension && workspaceFolderCount > 0",
+          "group": "2_workspace@2"
+        },
+        {
+          "command": "geared.uninstallExtension",
+          "when": "view == geared.extensions && viewItem == gearedExtension",
+          "group": "9_danger@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "geared.extensionDetails",
+          "when": "false"
+        },
+        {
+          "command": "geared.recommendExtension",
+          "when": "false"
+        },
+        {
+          "command": "geared.markUnwanted",
+          "when": "false"
+        },
+        {
+          "command": "geared.uninstallExtension",
+          "when": "false"
+        },
+        {
+          "command": "geared.copyExtensionId",
+          "when": "false"
+        },
+        {
+          "command": "geared.refreshViews",
+          "when": "false"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "geared.openExternalTerminal",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@50"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "geared.openStudio",
+        "key": "ctrl+alt+g s",
+        "mac": "cmd+alt+g s",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.applyLayout",
+        "key": "ctrl+alt+g l",
+        "mac": "cmd+alt+g l",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.runMacro",
+        "key": "ctrl+alt+g m",
+        "mac": "cmd+alt+g m",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.openTerminalLayout",
+        "key": "ctrl+alt+g t",
+        "mac": "cmd+alt+g t",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.sendSnippet",
+        "key": "ctrl+alt+g n",
+        "mac": "cmd+alt+g n",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.addShortcut",
+        "key": "ctrl+alt+g k",
+        "mac": "cmd+alt+g k",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.openExternalTerminal",
+        "key": "ctrl+alt+g x",
+        "mac": "cmd+alt+g x",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "geared.undoChange",
+        "key": "ctrl+alt+g z",
+        "mac": "cmd+alt+g z",
+        "when": "!terminalFocus"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.vscode/geared.json",
+        "url": "./schemas/geared.schema.json"
+      },
+      {
+        "fileMatch": "*.geared.json",
+        "url": "./schemas/geared.schema.json"
+      }
+    ],
+    "configuration": {
+      "title": "Geared",
+      "properties": {
+        "geared.layouts": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Your own layout presets. Each key is a preset name; each value maps setting IDs to values, e.g. `{ \"Reading\": { \"editor.fontSize\": 16, \"workbench.activityBar.location\": \"hidden\" } }`.",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "geared.macros": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Named command chains. A step is a command ID, or `{ \"command\": \"id\", \"args\": … }`, `{ \"terminal\": \"text to run\" }`, `{ \"type\": \"text to insert\" }` or `{ \"wait\": 300 }`. Bind one to a key with command `geared.runMacro` and `\"args\": \"<name>\"`.",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "geared.terminal.layouts": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Named sets of terminals. Each terminal: `name`, `cwd`, `command`, `shellPath`, `shellArgs`, `env`, `color` (e.g. `terminal.ansiGreen`), `icon` (codicon name), `split` (true = split beside the previous one), `location` (`panel` or `editor`).",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "geared.terminal.snippets": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Saved terminal commands: `{ \"label\": \"Run tests\", \"command\": \"npm test\", \"terminal\": \"optional terminal name\" }`. Variables: `${file}`, `${fileDirname}`, `${workspaceFolder}`, `${selectedText}`, `${input:Prompt text}`."
+        },
+        "geared.terminal.openOnStartup": {
+          "type": "string",
+          "default": "",
+          "description": "Name of a terminal layout to open when a window starts (leave empty for none)."
+        },
+        "geared.terminal.external": {
+          "type": "string",
+          "default": "auto",
+          "scope": "machine",
+          "enum": [
+            "auto",
+            "windowsTerminal",
+            "warp",
+            "wezterm",
+            "alacritty",
+            "kitty",
+            "iterm",
+            "terminalApp",
+            "ghostty",
+            "gnomeTerminal",
+            "konsole",
+            "custom"
+          ],
+          "description": "The external terminal app that 'Open in External Terminal' starts."
+        },
+        "geared.terminal.externalCommand": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Command line for the `custom` external terminal. `${cwd}` is replaced by the folder, e.g. `C:\\\\tools\\\\cmder\\\\Cmder.exe /START \"${cwd}\"`."
+        },
+        "geared.statusButtons": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Buttons on the status bar: `{ \"text\": \"$(beaker) Test\", \"tooltip\": \"Run tests\", \"command\": \"workbench.action.tasks.test\" }`. Use `macro` or `terminal` instead of `command` to run a macro or a terminal command.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "geared.extensionSets": {
+          "type": "object",
+          "default": {},
+          "markdownDescription": "Named lists of extension IDs, e.g. `{ \"web\": [\"dbaeumer.vscode-eslint\", \"esbenp.prettier-vscode\"] }`.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "geared.workspaceConfig.apply": {
+          "type": "string",
+          "default": "ask",
+          "scope": "application",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "description": "What to do when a trusted folder with .vscode/geared.json opens."
+        },
+        "geared.coach.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest keyboard shortcuts for things you keep doing with the mouse."
+        },
+        "geared.coach.quietMinutes": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "Minutes between two Shortcut Coach suggestions."
+        },
+        "geared.focusFollowsMouse.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Focus the editor group under the mouse when the pointer rests on its text (Pro). Uses VS Code's hover timing, `editor.hover.delay`."
+        },
+        "geared.focusFollowsMouse.typingGuardMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 0,
+          "description": "Do not move focus while you typed in the current editor within this many milliseconds."
+        },
+        "geared.statusBar.showPlan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Geared button (plan and quick actions) on the status bar."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "geared.start",
+        "title": "Get geared",
+        "description": "Make VS Code yours in five minutes: look, shortcuts, terminal and extensions.",
+        "steps": [
+          {
+            "id": "look",
+            "title": "Change the look in one click",
+            "description": "Pick a layout preset or open the Studio to tune fonts, bars, tabs, cursor and mouse behavior. Every change can be undone.\n[Apply a Layout Preset](command:geared.applyLayout)\n[Open the Studio](command:geared.openStudio)",
+            "media": {
+              "markdown": "media/walkthrough/look.md"
+            },
+            "completionEvents": [
+              "onCommand:geared.applyLayout",
+              "onCommand:geared.openStudio"
+            ]
+          },
+          {
+            "id": "shortcuts",
+            "title": "Make your own shortcuts and macros",
+            "description": "Chain commands into a macro and give it a key, without editing keybindings.json by hand.\n[New Macro](command:geared.newMacro)\n[Add Shortcut](command:geared.addShortcut)",
+            "media": {
+              "markdown": "media/walkthrough/shortcuts.md"
+            },
+            "completionEvents": [
+              "onCommand:geared.newMacro",
+              "onCommand:geared.addShortcut"
+            ]
+          },
+          {
+            "id": "terminal",
+            "title": "Open your terminals the way you work",
+            "description": "Save the terminals you have open as a layout and reopen all of them, split and named, in one step. Or open the folder in Windows Terminal, Warp, WezTerm, iTerm and more.\n[Save Terminal Layout](command:geared.saveTerminalLayout)\n[Open in External Terminal](command:geared.openExternalTerminal)",
+            "media": {
+              "markdown": "media/walkthrough/terminal.md"
+            },
+            "completionEvents": [
+              "onCommand:geared.saveTerminalLayout",
+              "onCommand:geared.openExternalTerminal"
+            ]
+          },
+          {
+            "id": "extensions",
+            "title": "See what your extensions do",
+            "description": "The Extensions view shows which ones start with VS Code, which are active, and what each one adds. Save sets and set rules per workspace.\n[Open the Geared Views](command:workbench.view.extension.geared)",
+            "media": {
+              "markdown": "media/walkthrough/extensions.md"
+            },
+            "completionEvents": [
+              "onView:geared.extensions"
+            ]
+          },
+          {
+            "id": "share",
+            "title": "Share it with one file",
+            "description": "Put your look, macros, terminals and extension rules in .vscode/geared.json so the whole team gets them.\n[Create .vscode/geared.json](command:geared.createWorkspaceConfig)",
+            "media": {
+              "markdown": "media/walkthrough/share.md"
+            },
+            "completionEvents": [
+              "onCommand:geared.createWorkspaceConfig"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node esbuild.mjs --tests && node --test \"out-test/unit/*.test.js\"",
+    "test:integration": "node esbuild.mjs && node esbuild.mjs --tests && node out-test/integration/runTests.js",
+    "test": "npm run typecheck && npm run test:unit",
+    "package": "npm run build -- --production && vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.0",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.24.0",
+    "jsonc-parser": "^3.3.1",
+    "typescript": "^5.6.0"
+  }
+}

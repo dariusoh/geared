@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-mt-mode="tokens">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geared: customize VS Code's look, shortcuts, terminal and extensions</title>
+<meta name="description" content="Geared is a VS Code extension for the customization people have asked for since 2016: GUI, shortcuts, terminal and extension management, from one place. Free, or Pro for $1 a month or $12 a year.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Geared home"><img src="favicon.svg" alt="" width="28" height="28"><span>Geared</span></a>
+  <nav aria-label="Sections">
+    <a href="#need">The need</a>
+    <a href="#tour">Tour</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#download" class="nav-cta">Install</a>
+  </nav>
+  <span data-theme-picker></span>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">VS Code extension</p>
+      <h1>VS Code, geared to&nbsp;you.</h1>
+      <p class="lead">Change how VS Code looks, make your own shortcuts and macros, open your terminals the way you work, and see what every extension is doing. All from one place, with undo.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="vscode:extension/dariusoh.geared">Install in VS Code</a>
+        <a class="btn" href="#download">Other ways to install</a>
+      </div>
+      <div class="cmd" data-copy="code --install-extension dariusoh.geared">
+        <code>code --install-extension dariusoh.geared</code>
+        <button type="button" class="copy" aria-label="Copy the install command">Copy</button>
+      </div>
+      <p class="fine">Free to use. Pro is $1 a month or $12 a year, with a 14-day trial of everything. <span class="name-note">And the name types with one hand: every letter of <kbd>geared</kbd> is on the left side of a QWERTY keyboard.</span></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="icon.png" alt="" width="128" height="128">
+      <div class="chord"><kbd>Ctrl</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd>G</kbd><span class="then">then</span><kbd>S</kbd></div>
+      <p>opens the Studio</p>
+    </div>
+  </section>
+
+  <section id="need" class="need">
+    <h2>Built for one request</h2>
+    <blockquote>“Users need greater customization and integration options for VS Code, particularly in terms of GUI, shortcuts, terminal, and extension management.”</blockquote>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>public posts</span></div>
+      <div class="stat"><b>5</b><span>boards: GitHub, Stack Overflow, DEV, Hacker News, Software Recommendations</span></div>
+      <div class="stat"><b>~12,000</b><span>people behind them (posts, votes and reactions)</span></div>
+      <div class="stat"><b>96%</b><span>still without an answer</span></div>
+      <div class="stat"><b>9 years</b><span>first asked 2016-01-06, latest 2025-02-21</span></div>
+    </div>
+    <p class="section-lead">Each part of the request, where people asked it, and what Geared does about it.</p>
+    <div class="asks">
+      <article class="ask">
+        <h3>Customize the GUI</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/1833">vscode#1833</a> · <a href="https://github.com/microsoft/vscode/issues/129771">#129771</a> · <a href="https://github.com/microsoft/vscode/issues/32579">#32579</a> <span>930 people</span></p>
+        <p>The <b>Studio</b> puts fonts, bars, tabs, cursor, minimap and zoom on one page. Six <b>layout presets</b>, an <b>accent color</b>, and <b>Theme Forge</b> to color the whole window from three picks. Every change can be undone.</p>
+      </article>
+      <article class="ask">
+        <h3>Custom mouse shortcuts</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/3130">vscode#3130</a> <span>2,569 people</span></p>
+        <p>The Studio's <b>Mouse</b> section gathers every mouse setting VS Code has: multi-cursor modifier, Ctrl+click, wheel zoom, terminal right and middle click.</p>
+        <p class="limit">New mouse gestures can't be added by any extension; VS Code keeps them fixed.</p>
+      </article>
+      <article class="ask">
+        <h3>Vim and other keymaps</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/114851">vscode#114851</a> <span>1,942 people</span></p>
+        <p><b>Install a Keymap</b> sets up Vim, Emacs, JetBrains, Sublime Text, Visual Studio, Atom, Eclipse or Notepad++ keys in one pick.</p>
+      </article>
+      <article class="ask">
+        <h3>Extensions from a config file</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/40239">vscode#40239</a> <span>1,184 people</span></p>
+        <p><b>.vscode/geared.json</b> lists what a folder needs and doesn't want. Geared installs what's missing and shows which unwanted ones are running.</p>
+        <p class="limit">VS Code lets no extension disable another, so Geared opens the extension's page, where <i>Disable (Workspace)</i> is one click.</p>
+      </article>
+      <article class="ask">
+        <h3>Another terminal app</h3>
+        <p class="src"><a href="https://github.com/warpdotdev/warp/issues/257">warp#257</a> · <a href="https://github.com/microsoft/vscode/issues/34442">vscode#34442</a> <span>585+ people</span></p>
+        <p><b>Open in External Terminal</b>: Windows Terminal, Warp, WezTerm, Alacritty, kitty, Ghostty, iTerm2, Terminal, GNOME Terminal, Konsole or your own command. Plus <b>terminal layouts</b> and <b>snippets</b> for the built-in one.</p>
+      </article>
+      <article class="ask">
+        <h3>Shortcuts to learn</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/26729">vscode#26729</a> <span>566 people</span></p>
+        <p>The <b>Shortcut Coach</b> notices mouse work a key would do faster, such as selecting lines or jumping far, and suggests the key.</p>
+      </article>
+      <article class="ask">
+        <h3>Focus follows mouse</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/93772">vscode#93772</a> <span>422 people</span></p>
+        <p><b>Focus follows mouse</b> moves focus to the editor group under your pointer, and waits while you type.</p>
+        <p class="limit">It works over editor text, after the hover delay: that is the only pointer signal VS Code gives extensions.</p>
+      </article>
+      <article class="ask">
+        <h3>Know what extensions do</h3>
+        <p class="src"><a href="https://github.com/microsoft/vscode/issues/52116">vscode#52116</a> <span>407 people</span></p>
+        <p>The <b>Extensions</b> view groups everything by when it starts (with every window, running now, waiting, themes only) and shows what each adds.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="tour" class="tour">
+    <h2>Two minutes with Geared</h2>
+    <p class="section-lead">Step through it, or press Play.</p>
+    <div class="tour-wrap">
+      <ol class="tour-steps" aria-label="Tour steps"></ol>
+      <div class="stage" data-mt-skip aria-live="polite">
+        <div class="win" data-step="0">
+          <div class="win-title"><span class="dots"><i></i><i></i><i></i></span><span class="win-name">app.ts — my-project</span></div>
+          <div class="win-body">
+            <div class="activity"><i class="a-files"></i><i class="a-search"></i><i class="a-scm"></i><i class="a-gear on"></i></div>
+            <div class="side">
+              <div class="side-h">GEARED</div>
+              <div class="side-files">
+                <p>▸ src</p><p class="sel">app.ts</p><p>server.ts</p><p>▸ tests</p><p>package.json</p>
+              </div>
+              <div class="side-ext">
+                <p class="grp">START WITH EVERY WINDOW · 2</p><p>● Git Graph</p><p>● Prettier</p>
+                <p class="grp">RUNNING NOW · 4</p><p>● ESLint</p><p>● Python</p><p>● GitLens</p><p>● Docker</p>
+                <p class="grp">WAITING · 11</p><p>○ Go</p><p>○ Rust Analyzer</p><p>○ Java</p>
+              </div>
+            </div>
+            <div class="main">
+              <div class="tabs"><span class="tab on">app.ts</span><span class="tab">server.ts</span><span class="tab json">geared.json</span></div>
+              <div class="editor">
+                <pre class="code ts"><b>import</b> { serve } <b>from</b> './server';
+
+<b>const</b> port = <em>8389</em>;
+serve({ port, root: './site' });
+<s>// ready</s></pre>
+                <pre class="code json">{
+  "gui": { "preset": "Focus", "accent": "#0a7ea4" },
+  "terminal": {
+    "layouts": { "dev": [
+      { "name": "server", "command": "npm run dev" },
+      { "name": "git", "split": true } ] },
+    "openOnStartup": "dev"
+  }
+}</pre>
+                <div class="minimap"></div>
+              </div>
+              <div class="panel">
+                <div class="panel-h"><span>TERMINAL</span></div>
+                <div class="terms">
+                  <div class="term t1"><span class="tname">server</span><code>$ npm run dev<br>listening on 127.0.0.1:8389</code></div>
+                  <div class="term t2"><span class="tname">tests</span><code>$ npm test<br>56 passed</code></div>
+                  <div class="term t3"><span class="tname">git</span><code>$ git status<br>clean</code></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="status"><span>⎇ main</span><span class="sb-gear">⚙ Geared Pro</span></div>
+          <div class="overlay keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd> <kbd>K</kbd></div>
+          <div class="overlay pick">
+            <p class="q">Press the new shortcut for “save-and-format”</p>
+            <p class="ans"><kbd>Ctrl+Alt+G F</kbd></p>
+            <p class="ok">✓ Free. No other binding uses it, including chords.</p>
+          </div>
+          <div class="overlay toast">
+            <p><b>Apply this folder's Geared setup?</b></p>
+            <p>Look: Focus preset, accent #0a7ea4<br>Terminal at start: <code>npm run dev</code></p>
+            <p class="btns"><span>Apply</span><span>Not now</span></p>
+          </div>
+          <div class="overlay coach"><b>Tip:</b> you selected whole lines with the mouse 4 times. <kbd>Ctrl+L</kbd> does it from the keyboard.</div>
+        </div>
+      </div>
+      <div class="caption" aria-live="polite"><h3></h3><p></p></div>
+      <div class="controls" tabindex="0" role="group" aria-label="Tour controls: left and right arrows step, space plays or pauses">
+        <button type="button" class="back" aria-label="Back one step">◀ Back</button>
+        <button type="button" class="play" aria-label="Play">▶ Play</button>
+        <button type="button" class="fwd" aria-label="Forward one step">Forward ▶</button>
+        <button type="button" class="reset" aria-label="Back to the first step">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <h2>Everything it does</h2>
+    <div class="fgrid">
+      <article class="fcard c1">
+        <h3>Look</h3>
+        <ul>
+          <li><b>Studio</b> page for fonts, cursor, tabs, bars, minimap, zoom and mouse, for everywhere or one folder</li>
+          <li>Six <b>layout presets</b> plus your own saved looks</li>
+          <li><b>Accent color</b> with readable text</li>
+          <li><b>Theme Forge</b>: 40+ window colors from three picks <em>Pro</em></li>
+          <li><b>Undo</b> for the last 30 changes</li>
+        </ul>
+      </article>
+      <article class="fcard c2">
+        <h3>Shortcuts</h3>
+        <ul>
+          <li><b>Macros</b>: commands, terminal text, typing, pauses, other macros</li>
+          <li><b>Add Shortcut</b> checks every binding first, chords included, and keeps your keybindings.json comments</li>
+          <li><b>Folder-only shortcuts</b> from geared.json <em>Pro</em></li>
+          <li><b>Shortcut Coach</b> and one-pick <b>keymaps</b></li>
+        </ul>
+      </article>
+      <article class="fcard c3">
+        <h3>Terminal</h3>
+        <ul>
+          <li><b>Terminal layouts</b>: names, colors, icons, splits, folders and start-up commands, reopened in one step</li>
+          <li><b>Snippets</b> with <code>${file}</code>, <code>${selectedText}</code> and questions</li>
+          <li><b>External terminals</b> in the current folder <em>Pro</em></li>
+          <li><b>Status bar buttons</b> for commands, macros or terminal text</li>
+        </ul>
+      </article>
+      <article class="fcard c4">
+        <h3>Extensions</h3>
+        <ul>
+          <li>Grouped by <b>when they start</b>, with what each adds</li>
+          <li><b>Recommended / unwanted</b> per folder, in <code>.vscode/extensions.json</code></li>
+          <li><b>Extension sets</b> to install on another machine</li>
+          <li>Copy an ID, see details, uninstall</li>
+        </ul>
+      </article>
+      <article class="fcard c5 wide">
+        <h3>Share one file: <code>.vscode/geared.json</code> <em>Pro</em></h3>
+        <p>Commit a folder's look, macros, shortcuts, terminals and extension rules, and everyone who opens it gets the same setup. It's safe to open from someone else's repository. Geared reads it only in trusted folders, shows every change and every command it can run before applying, asks again whenever the file changes, and refuses settings that point at programs, paths, shells or environments or that turn off the trash or delete confirmations. <b>Export</b> and <b>import</b> carry your own setup to another machine.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing">
+    <h2>Pricing</h2>
+    <p class="section-lead">Every feature is on for 14 days from your first start. No card needed for the trial.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price"><b>$0</b></p>
+        <ul>
+          <li>Studio, presets, accent color, undo</li>
+          <li>Shortcut Coach, keymaps, Add Shortcut</li>
+          <li>Extensions view and per-folder rules</li>
+          <li>3 macros · 2 terminal layouts · 5 snippets</li>
+          <li>3 status buttons · 2 saved looks · 1 extension set</li>
+        </ul>
+        <a class="btn" href="vscode:extension/dariusoh.geared">Install</a>
+      </article>
+      <article class="plan pro">
+        <p class="tag">Pro</p>
+        <h3>Monthly</h3>
+        <p class="price"><b>$1</b><span>/ month</span></p>
+        <ul>
+          <li>Everything in Free, with no limits</li>
+          <li>Theme Forge</li>
+          <li>External terminals</li>
+          <li>Focus follows mouse</li>
+          <li><code>.vscode/geared.json</code>, folder-only shortcuts</li>
+          <li>Export and import your setup</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/sponsors/dariusoh?frequency=recurring">Sponsor $1 a month</a>
+      </article>
+      <article class="plan pro">
+        <p class="tag">Pro</p>
+        <h3>Yearly</h3>
+        <p class="price"><b>$12</b><span>/ year</span></p>
+        <ul>
+          <li>The same Pro, paid once a year</li>
+          <li>Nothing renews by itself</li>
+          <li>Works for 365 days from payment</li>
+        </ul>
+        <a class="btn primary" href="https://github.com/sponsors/dariusoh?frequency=one-time">Sponsor $12 once</a>
+      </article>
+    </div>
+    <ol class="how">
+      <li><b>Sponsor</b> <a href="https://github.com/sponsors/dariusoh">dariusoh on GitHub</a>: the $1 monthly tier or the $12 one-time tier.</li>
+      <li>In VS Code, run <b>Geared: Activate Pro</b>.</li>
+      <li>Sign in with the same GitHub account. Geared checks the sponsorship with GitHub and turns Pro on.</li>
+    </ol>
+    <p class="fine center">Geared asks GitHub only for read access to your profile, checks again every 12 hours, and keeps Pro for 7 days if GitHub can't be reached. Anything you made past a Free limit stays saved.</p>
+  </section>
+
+  <section id="download" class="download">
+    <h2>Install</h2>
+    <div class="dgrid">
+      <article class="dcard">
+        <h3>VS Code Marketplace</h3>
+        <p>In VS Code, open Extensions (<kbd>Ctrl+Shift+X</kbd>) and search <b>Geared</b>.</p>
+        <p><a class="btn primary" href="vscode:extension/dariusoh.geared">Open in VS Code</a></p>
+        <p class="fine"><a href="https://marketplace.visualstudio.com/items?itemName=dariusoh.geared">Marketplace page</a></p>
+      </article>
+      <article class="dcard">
+        <h3>VSCodium, Cursor and others</h3>
+        <p>Editors that use Open VSX find Geared there under the same name.</p>
+        <p><a class="btn" href="https://open-vsx.org/extension/dariusoh/geared">Open VSX page</a></p>
+      </article>
+      <article class="dcard">
+        <h3>Download the .vsix</h3>
+        <p>For offline machines or a pinned version.</p>
+        <p><a class="btn" href="download/geared.vsix" download="geared.vsix">Download geared.vsix</a></p>
+        <div class="cmd small" data-copy="code --install-extension geared.vsix"><code>code --install-extension geared.vsix</code><button type="button" class="copy" aria-label="Copy the vsix install command">Copy</button></div>
+        <p class="fine">Or in VS Code: Extensions → <b>⋯</b> → Install from VSIX. All versions: <a href="https://github.com/dariusoh/geared/releases">GitHub Releases</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><b>Geared</b> · <a href="https://github.com/dariusoh/geared">Source</a> · <a href="https://github.com/dariusoh/geared/issues">Report a problem</a> · <a href="https://github.com/dariusoh/geared/blob/main/LICENSE.md">License</a> · <a href="geared.schema.json">geared.json schema</a></p>
+  <p class="fine">No telemetry. The only network request Geared makes is to GitHub's API, when it checks a sponsorship.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
